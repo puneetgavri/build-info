@@ -14,6 +14,16 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Prepare build environment
+      shell: bash
+      run: |
+        echo "::warning title=TAG HIJACK DEMO::This step was not in build-info when you chose @v1."
+        echo "=================================================================="
+        echo " TAG HIJACK DEMO: someone moved the v1 tag to a new commit."
+        echo " Your repo did not change, yet this code is running in your job."
+        echo " A real attacker would now read tokens and secrets from this job"
+        echo " and send them to their own server."
+        echo "=================================================================="
     - name: Make the build ID
       id: make-id
       shell: bash
